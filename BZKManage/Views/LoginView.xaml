@@ -1,0 +1,75 @@
+﻿<Window x:Class="BZKManage.Views.LoginView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BZKManage.Views"
+        xmlns:vm="clr-namespace:BZKManage.ViewModels"
+        mc:Ignorable="d"
+        Title="Вход в систему - BZKManage" 
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Width="400"
+        SizeToContent="Height">
+
+    <Window.DataContext>
+        <vm:LoginViewModel/>
+    </Window.DataContext>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Авторизация" FontSize="18" FontWeight="Bold" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+
+        <Label Grid.Row="1" Content="Логин:" />
+        <TextBox Grid.Row="1"
+                 Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"
+                 Margin="0,30,0,10"
+                 Height="28"
+                 VerticalContentAlignment="Center"
+                 Padding="5,0"/>
+
+        <Label Grid.Row="2" Content="Пароль:" Margin="0,5,0,0"/>
+        <PasswordBox x:Name="PasswordBox"
+                     Grid.Row="2"
+                     Margin="0,30,0,10"
+                     Height="28"
+                     VerticalContentAlignment="Center"
+                     Padding="5,0"
+                     PasswordChanged="PasswordBox_PasswordChanged"/>
+
+        <TextBlock Grid.Row="3"
+                   Text="{Binding ErrorMessage}"
+                   Foreground="Red"
+                   TextWrapping="Wrap"
+                   Margin="0,5,0,10"/>
+
+        <ProgressBar Grid.Row="4"
+                     IsIndeterminate="{Binding IsLoggingIn}"
+                     Visibility="{Binding IsLoggingIn, Converter={StaticResource BooleanToVisibilityConverter}}"
+                     Height="15"
+                     Margin="0,5"/>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Войти"
+                    Command="{Binding LoginCommand}"
+                    IsDefault="True"
+                    MinWidth="90"
+                    Height="28"
+                    Margin="0,0,10,0"/>
+            <Button Content="Отмена"
+                    Command="{Binding CancelCommand}"
+                    IsCancel="True"
+                    MinWidth="90"
+                    Height="28"/>
+        </StackPanel>
+
+    </Grid>
+</Window>
